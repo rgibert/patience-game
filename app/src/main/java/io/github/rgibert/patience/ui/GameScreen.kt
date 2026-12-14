@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -54,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.rgibert.patience.BuildConfig
 import io.github.rgibert.patience.engine.CardModel
 import io.github.rgibert.patience.engine.GameView
 import io.github.rgibert.patience.engine.HintModel
@@ -495,6 +497,12 @@ private fun SettingsDialog(vm: GameViewModel, stats: Stats, onDismiss: () -> Uni
                 val pct = if (stats.played > 0) stats.won * 100 / stats.played else 0
                 Text("Statistics", style = MaterialTheme.typography.titleSmall)
                 Text("Played ${stats.played} · Won ${stats.won} ($pct%) · Best score ${stats.best}")
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "Version ${BuildConfig.APP_VERSION}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.5f),
+                )
             }
         },
         confirmButton = {

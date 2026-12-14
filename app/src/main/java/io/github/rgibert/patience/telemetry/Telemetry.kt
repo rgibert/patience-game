@@ -11,7 +11,7 @@ import io.sentry.android.core.SentryAndroid
 /**
  * Sentry error + performance monitoring.
  *
- * It is active only when the build has a DSN (`-Psentry.dsn=...` or `SENTRY_DSN`) **and** the
+ * It is active only when the build has a DSN (`-PsentryDsn=...`, `SENTRY_DSN` or `sentry.dsn` in local.properties) **and** the
  * player hasn't switched it off in Settings. When inactive every call here is a cheap no-op,
  * because the Sentry static API does nothing until initialised.
  */
@@ -25,7 +25,7 @@ object Telemetry {
         if (!available || !enabledByUser) return
         SentryAndroid.init(app) { options ->
             options.dsn = BuildConfig.SENTRY_DSN
-            options.release = "${BuildConfig.APPLICATION_ID}@${BuildConfig.VERSION_NAME}+${BuildConfig.VERSION_CODE}"
+            options.release = "patience@${BuildConfig.APP_VERSION}"
             options.environment = if (BuildConfig.DEBUG) "debug" else "production"
             // Performance monitoring.
             options.tracesSampleRate = BuildConfig.SENTRY_TRACES_SAMPLE_RATE
