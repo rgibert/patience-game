@@ -752,10 +752,10 @@ mod tests {
                 }
                 let total: usize = g.piles.iter().map(|p| p.len()).sum();
                 assert_eq!(total, 52);
-                for f in FOUNDATION_START..TABLEAU_START {
-                    for (i, c) in g.piles[f].iter().enumerate() {
+                for pile in &g.piles[FOUNDATION_START..TABLEAU_START] {
+                    for (i, c) in pile.iter().enumerate() {
                         assert_eq!(c.rank as usize, i + 1);
-                        assert_eq!(c.suit, g.piles[f][0].suit);
+                        assert_eq!(c.suit, pile[0].suit);
                     }
                 }
                 if g.is_won() {
