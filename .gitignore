@@ -1,0 +1,15 @@
+# Rust
+/engine/target/
+
+# Gradle / Android
+.gradle/
+build/
+/local.properties
+*.iml
+.idea/
+.cxx/
+captures/
+*.apk
+*.aab
+*.keystore
+*.jks
