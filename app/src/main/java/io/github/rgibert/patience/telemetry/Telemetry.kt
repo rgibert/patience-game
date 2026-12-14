@@ -27,7 +27,6 @@ object Telemetry {
             options.dsn = BuildConfig.SENTRY_DSN
             options.release = "${BuildConfig.APPLICATION_ID}@${BuildConfig.VERSION_NAME}+${BuildConfig.VERSION_CODE}"
             options.environment = if (BuildConfig.DEBUG) "debug" else "production"
-            options.isSendDefaultPii = false
             // Performance monitoring.
             options.tracesSampleRate = BuildConfig.SENTRY_TRACES_SAMPLE_RATE
             options.isEnableUserInteractionTracing = true
